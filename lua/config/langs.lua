@@ -8,6 +8,7 @@ local lang_config = {
         "svelte",
         "html",
         "typescript",
+        "typescriptreact",
         "bash",
         "cpp",
         "dockerfile",

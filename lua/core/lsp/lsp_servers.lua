@@ -32,6 +32,30 @@ lsp.on_attach(function(client, bufnr)
 	vim.keymap.set("n", "[d", vim.diagnostic.goto_prev, opts)
 	vim.keymap.set("n", "]d", vim.diagnostic.goto_next, opts)
 	vim.keymap.set("n", "<leader>cf", vim.lsp.buf.code_action, opts)
+
+	-- TypeScript-specific keybindings
+	if client.name == "ts_ls" then
+		vim.keymap.set("n", "<leader>to", function()
+			vim.lsp.buf.execute_command({
+				command = "_typescript.organizeImports",
+				arguments = { vim.api.nvim_buf_get_name(0) },
+			})
+		end, { buffer = bufnr, desc = "Organize Imports" })
+
+		vim.keymap.set("n", "<leader>tr", function()
+			vim.lsp.buf.execute_command({
+				command = "_typescript.removeUnusedImports",
+				arguments = { vim.api.nvim_buf_get_name(0) },
+			})
+		end, { buffer = bufnr, desc = "Remove Unused Imports" })
+
+		vim.keymap.set("n", "<leader>ta", function()
+			vim.lsp.buf.execute_command({
+				command = "_typescript.addMissingImports",
+				arguments = { vim.api.nvim_buf_get_name(0) },
+			})
+		end, { buffer = bufnr, desc = "Add Missing Imports" })
+	end
 end)
 
 -- Configure individual LSP servers
