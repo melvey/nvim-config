@@ -22,7 +22,7 @@ require("formatter").setup({
 	-- Enable or disable logging
 	logging = true,
 	-- Set the log level
-	log_level = vim.log.levels.DEBUG,
+	log_level = vim.log.levels.WARN,
 	-- All formatter configurations are opt-in
 	filetype = file_types,
 	-- check node modules first
@@ -30,9 +30,9 @@ require("formatter").setup({
 })
 
 -- add autocommand to format on save
-vim.cmd([[
-augroup FormatAutogroup
-  autocmd!
-  autocmd BufWritePost *.lua,*.py,*.rs,*.md,*.sh,*.cpp,*.h,*.ts,*.tsx,*.js,*.jsx,*.html FormatWrite
-augroup END
-]])
+--vim.cmd([[
+--augroup FormatAutogroup
+--  autocmd!
+--  autocmd BufWritePost *.lua,*.py,*.rs,*.md,*.sh,*.cpp,*.h,*.ts,*.tsx,*.js,*.jsx,*.html FormatWrite
+--augroup END
+--]])
