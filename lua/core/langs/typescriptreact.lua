@@ -12,10 +12,7 @@ local M = {
     },
 
     lsp_servers = {
-        {
-            lsp_name = "ts_ls",
-            lsp_settings = {}, -- Will inherit from typescript config
-        },
+        -- No LSP server needed - ts_ls from typescript config handles .tsx files automatically
     },
 
     mason_skip_linters = true, -- Already installed via typescript
