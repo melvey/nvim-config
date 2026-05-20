@@ -2,7 +2,9 @@ local lang_configs = require("core.langs.init")
 
 local lang_names = {}
 for _, config in pairs(lang_configs) do
-    table.insert(lang_names, config.lang_name)
+    -- Use treesitter_lang_name if specified, otherwise fall back to lang_name
+    local ts_lang = config.treesitter_lang_name or config.lang_name
+    table.insert(lang_names, ts_lang)
 end
 
 require("nvim-treesitter.configs").setup({

@@ -6,6 +6,7 @@
 ---| "svelte"
 ---| "html"
 ---| "typescript"
+---| "typescriptreact"
 ---| "bash"
 ---| "cpp"
 ---| "dockerfile"
@@ -24,10 +25,13 @@
 ---@class LanguageDefinition
 ---@field lang_name string The name of this language, eg. "lua"
 ---@field formatter_lang_name string? The name of this language for formatter.nvim (falls back to lang_name if not set), eg. "lua"
+---@field treesitter_lang_name string? The name of this language for treesitter (falls back to lang_name if not set), eg. "tsx" for "typescriptreact"
 ---@field formatters string[] An array of functions that initialise formatters
 ---@field linters string[] An array of linter names (strings)
 ---@field lsp_servers LspServerDefinition[] An array of LspServerDefinitions
 ---@field extra_mason? string[] An array of extra tools to install with mason
+---@field mason_skip_linters boolean | nil If truthy, mason will not install linters
+---@field mason_skip_formatters boolean | nil If truthy, mason will not install formatters
 
 ---@class NvimLanguageConfig
 ---@field enabled_langs BuiltinLangs[] The list of enabled languages

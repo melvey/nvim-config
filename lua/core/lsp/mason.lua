@@ -2,19 +2,19 @@ local lang_configs = require("core.langs.init")
 local registry = require("mason-registry")
 
 require("mason").setup({
-    ui = {
-        border = "rounded",
-        icons = {
-            package_installed = "✓",
-            package_pending = "➜",
-            package_uninstalled = "✗",
-        },
-    },
-    log_level = vim.log.levels.WARN,
+	ui = {
+		border = "rounded",
+		icons = {
+			package_installed = "✓",
+			package_pending = "➜",
+			package_uninstalled = "✗",
+		},
+	},
+	log_level = vim.log.levels.WARN,
 })
 
 require("mason-lspconfig").setup({
-    automatic_installation = true,
+	automatic_installation = true,
 })
 
 local function add_if_mason_package(ret, name)
@@ -51,6 +51,6 @@ local function get_used_tools_for_mason()
 end
 
 require("mason-tool-installer").setup({
-    ensure_installed = get_used_tools_for_mason(),
-    auto_update = true,
+	ensure_installed = get_used_tools_for_mason(),
+	auto_update = true,
 })

@@ -56,5 +56,10 @@ vim.api.nvim_set_keymap(
 -- lopen
 vim.api.nvim_set_keymap("n", "<leader>lo", "<cmd>lopen<CR>", { noremap = true, silent = true })
 
+-- Toggle inlay hints
+vim.keymap.set("n", "<leader>th", function()
+	vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled())
+end, { desc = "Toggle Inlay Hints" })
+
 -- if you only want these mappings for toggle term use term://*toggleterm#* instead
 cmd("autocmd! TermOpen term://* lua set_terminal_keymaps()")
