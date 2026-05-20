@@ -9,3 +9,6 @@ require("core.keymap")
 
 -- check for a project autoconfig
 require("core.configs.autoconfig")
+
+-- Custom commands
+require("core.commands")
