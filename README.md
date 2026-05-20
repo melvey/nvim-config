@@ -88,9 +88,9 @@ Warning: a lot of this was generated with ChatGPT by feeding it the lua config -
 - **r**: Show recent files.
 
 #### Clangd Extensions
-- **<leader>sh**: Switch between source and header files.
-- **<leader>ih**: Toggle inlay hints.
-- **<leader>ca**: Show the abstract syntax tree.
+- **<leader>sh**: Switch between source and header files (C/C++ buffers with clangd).
+- **<leader>ih**: Toggle clangd inlay hints (C/C++ only; see **<leader>th** for other LSPs).
+- **<leader>ca**: Show the abstract syntax tree (clangd AST; conflicts with generic LSP code action on the same map in non-clangd buffers).
 
 #### Copilot
 - **<M-l>**: Accept Copilot suggestion.
@@ -102,13 +102,27 @@ Warning: a lot of this was generated with ChatGPT by feeding it the lua config -
 - **:Noice last**: Show the last message in a popup.
 - **:Noice errors**: Show error messages in a popup.
 
+### Custom commands
+
+- **:FixTripleQuotes** — Convert OpenSearch-style `"""..."""` blocks to JSON-encoded strings (uses `json_encode`). Works on the current line, a visual range, or the whole buffer if no range is given. Example: `:'<,'>FixTripleQuotes`.
+
+### TypeScript / TSX
+
+Requires `typescript` and `typescriptreact` in `lua/config/langs.lua` `enabled_langs`. Format on save and `eslint_d` lint are configured via the language defs.
+
+- **<leader>to** — Organize imports (`ts_ls`)
+- **<leader>tr** — Remove unused imports (`ts_ls`)
+- **<leader>ta** — Add missing imports (`ts_ls`)
+- **<leader>th** — Toggle LSP inlay hints (all LSPs that support them, including TypeScript)
+
 ### Keymaps
 - **<leader>e**: Open the file explorer (Netrw).
 - **<leader>q**: Close the current buffer.
 - **<leader>tt**: Toggle terminal using the keymaps defined in `core.keymap`.
-- **<leader>sh**: Switch between source and header files with Clangd.
-- **<leader>ih**: Toggle inlay hints with Clangd.
-- **<leader>ca**: Show the abstract syntax tree with Clangd.
+- **<leader>sh**: Switch between source and header files with Clangd (C/C++).
+- **<leader>ih**: Toggle inlay hints with Clangd (C/C++ only).
+- **<leader>th**: Toggle inlay hints for any LSP (e.g. TypeScript).
+- **<leader>ca**: Show the abstract syntax tree with Clangd, or LSP code action in other buffers.
 - **[d**: Jump to the previous diagnostic (warning/error).
 - **]d**: Jump to the next diagnostic (warning/error).
 - **[e**: Jump to the previous error.
@@ -136,9 +150,11 @@ Warning: a lot of this was generated with ChatGPT by feeding it the lua config -
 - **gd**: Go to definition (LSP).
 - **K**: Show hover documentation.
 - **<leader>rn**: Rename symbol.
-- **<leader>ca**: Code action.
+- **<leader>ca**: Code action (clangd AST on C/C++ buffers; see Clangd Extensions).
 - **<leader>cf**: Trigger LSP code action.
 - **<leader>fr**: Find references.
+
+TypeScript-specific maps are listed under **TypeScript / TSX** above.
 
 ### Terminal Keymaps
 - **<C-h>, <C-j>, <C-k>, <C-l>**: Navigate between tmux panes and Neovim terminal splits seamlessly with vim-tmux-navigator.

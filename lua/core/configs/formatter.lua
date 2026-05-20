@@ -33,7 +33,6 @@ require("formatter").setup({
 vim.cmd([[
 augroup FormatAutogroup
   autocmd!
-  autocmd BufWritePost *.lua,*.py,*.rs,*.md,*.sh, *.cpp, *.h FormatWrite
-  autocmd BufWritePost *.html,*.ts,*.tsx,*.js,*.jsx !prettier "%" --write --log-level silent
+  autocmd BufWritePost *.lua,*.py,*.rs,*.md,*.sh,*.cpp,*.h,*.ts,*.tsx,*.js,*.jsx,*.html FormatWrite
 augroup END
 ]])

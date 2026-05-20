@@ -13,17 +13,22 @@ cmp.setup({
         if buftype == "prompt" then return false end
         return true
     end,
+    performance = {
+        debounce = 60,
+        throttle = 30,
+        fetching_timeout = 500,
+    },
     snippet = {
         expand = function(args)
             require("luasnip").lsp_expand(args.body) -- For `luasnip` users.
         end,
     },
     sources = {
-        { name = "nvim_lsp", keyword_length = 2 },
-        { name = "nvim_lua", keyword_length = 2 },
+        { name = "nvim_lsp", keyword_length = 1 },
+        { name = "nvim_lua", keyword_length = 1 },
         { name = "path", keyword_length = 2 },
-        { name = "buffer", keyword_length = 2 },
-        { name = "luasnip", keyword_length = 2 },
+        { name = "buffer", keyword_length = 3 }, -- Higher to reduce noise from buffer
+        { name = "luasnip", keyword_length = 1 },
     },
     formatting = {
         fields = { "kind", "abbr", "menu" },
@@ -54,6 +59,13 @@ cmp.setup({
     preselect = cmp.PreselectMode.None,
     completion = {
         completeopt = "menu,menuone,noselect",
+        autocomplete = {
+            cmp.TriggerEvent.TextChanged,
+            cmp.TriggerEvent.InsertEnter,
+        },
+    },
+    experimental = {
+        ghost_text = false, -- Set to true if you want inline ghost text
     },
     mapping = {
         ["<Up>"] = cmp.mapping.select_prev_item(select_opts),
